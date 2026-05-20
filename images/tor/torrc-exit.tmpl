@@ -1,0 +1,36 @@
+# Copyright (c) 2026 Nikolay Dachev
+# SPDX-License-Identifier: Apache-2.0
+
+Nickname ${HOSTNAME}
+
+RunAsDaemon 0
+DataDirectory /var/lib/tor
+
+TestingTorNetwork 1
+AssumeReachable 1
+AddressDisableIPv6 1
+Address ${RELAY_IP}
+
+ControlPort 0.0.0.0:9051
+CookieAuthentication 0
+
+ORPort 9001
+DirPort 9030
+ExitRelay 1
+
+# Allow Private networks via tor
+ExitPolicyRejectPrivate 0
+ExitPolicyRejectLocalInterfaces 0
+
+# Allow only those ports in lab
+ExitPolicy accept *:8080
+ExitPolicy accept *:8081
+ExitPolicy accept *:8082
+ExitPolicy accept *:8083
+ExitPolicy accept *:80
+ExitPolicy accept *:443
+ExitPolicy reject *:*
+
+${TOR_DIRAUTH_LINE}
+
+Log notice stdout

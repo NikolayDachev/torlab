@@ -1,0 +1,257 @@
+# Copyright (c) 2026 Nikolay Dachev
+# SPDX-License-Identifier: Apache-2.0
+
+name: torlab
+
+mgmt:
+  network: torlab-mgmt
+  ipv4-subnet: 10.255.255.0/25
+
+topology:
+  nodes:
+    # ===== Bridges
+    br_core:
+      kind: bridge
+
+    br_servers:
+      kind: bridge
+
+    # ===== Clients
+    c1:
+      kind: linux
+      image: localhost/torlab
+      mgmt-ipv4: 10.255.255.11
+      env:
+        <<: &tor_common
+          DA_NAME: "da1"
+          DA_IP: "10.10.20.40"
+          DA_ORPORT: "9001"
+          DA_DIRPORT: "9030"
+          DA_FP: "0E063AF2BA743C6E6D70EDBBE6CD33EAC395632B"
+          DA_V3IDENT: "D05E37F17FDE372454F28C8D3A53A975A3A543F1"
+        ROLE: client
+        CLIENT_ID: c1
+      ports:
+        - "9501:9050"
+      exec:
+        - ip addr add 10.10.20.11/24 dev eth1
+        - ip link set eth1 up
+
+    c2:
+      kind: linux
+      image: localhost/torlab
+      mgmt-ipv4: 10.255.255.12
+      env:
+        <<: *tor_common
+        ROLE: client
+        CLIENT_ID: c2
+      ports:
+        - "9502:9050"
+      exec:
+        - ip addr add 10.10.20.12/24 dev eth1
+        - ip link set eth1 up
+
+    c3:
+      kind: linux
+      image: localhost/torlab
+      mgmt-ipv4: 10.255.255.13
+      env:
+        <<: *tor_common
+        ROLE: client
+        CLIENT_ID: c3
+      ports:
+        - "9503:9050"
+      exec:
+        - ip addr add 10.10.20.13/24 dev eth1
+        - ip link set eth1 up
+
+    # ===== Servers
+    s1:
+      kind: linux
+      image: localhost/torlab
+      mgmt-ipv4: 10.255.255.21
+      env:
+        ROLE: server
+        HTTP_SRV_PORT: "8081"
+      exec:
+        - ip addr add 10.10.30.11/24 dev eth1
+        - ip link set eth1 up
+
+    s2:
+      kind: linux
+      image: localhost/torlab
+      mgmt-ipv4: 10.255.255.22
+      env:
+        ROLE: server
+        HTTP_SRV_PORT: "8082"
+      exec:
+        - ip addr add 10.10.30.12/24 dev eth1
+        - ip link set eth1 up
+
+    s3:
+      kind: linux
+      image: localhost/torlab
+      mgmt-ipv4: 10.255.255.23
+      env:
+        ROLE: server
+        HTTP_SRV_PORT: "8083"
+      exec:
+        - ip addr add 10.10.30.13/24 dev eth1
+        - ip link set eth1 up
+
+    # ===== Directory Authority
+    da1:
+      kind: linux
+      image: localhost/torlab
+      mgmt-ipv4: 10.255.255.40
+      env:
+        <<: *tor_common
+        ROLE: da
+      binds:
+        - ./tor-data/da1:/var/lib/tor:Z
+      exec:
+        - ip addr add 10.10.20.40/24 dev eth1
+        - ip link set eth1 up
+
+    # ===== Middle relays
+    r1:
+      kind: linux
+      image: localhost/torlab
+      mgmt-ipv4: 10.255.255.31
+      env:
+        <<: *tor_common
+        ROLE: relay
+        RELAY_IP: "10.10.20.31"
+      binds:
+        - ./tor-data/r1:/var/lib/tor:Z
+      exec:
+        - ip addr add 10.10.20.31/24 dev eth1
+        - ip link set eth1 up
+
+    r2:
+      kind: linux
+      image: localhost/torlab
+      mgmt-ipv4: 10.255.255.32
+      env:
+        <<: *tor_common
+        ROLE: relay
+        RELAY_IP: "10.10.20.32"
+      binds:
+        - ./tor-data/r2:/var/lib/tor:Z
+      exec:
+        - ip addr add 10.10.20.32/24 dev eth1
+        - ip link set eth1 up
+
+    r3:
+      kind: linux
+      image: localhost/torlab
+      mgmt-ipv4: 10.255.255.33
+      env:
+        <<: *tor_common
+        ROLE: relay
+        RELAY_IP: "10.10.20.33"
+      binds:
+        - ./tor-data/r3:/var/lib/tor:Z
+      exec:
+        - ip addr add 10.10.20.33/24 dev eth1
+        - ip link set eth1 up
+
+    r4:
+      kind: linux
+      image: localhost/torlab
+      mgmt-ipv4: 10.255.255.34
+      env:
+        <<: *tor_common
+        ROLE: relay
+        RELAY_IP: "10.10.20.34"
+      binds:
+        - ./tor-data/r4:/var/lib/tor:Z
+      exec:
+        - ip addr add 10.10.20.34/24 dev eth1
+        - ip link set eth1 up
+
+    r5:
+      kind: linux
+      image: localhost/torlab
+      mgmt-ipv4: 10.255.255.35
+      env:
+        <<: *tor_common
+        ROLE: relay
+        RELAY_IP: "10.10.20.35"
+      binds:
+        - ./tor-data/r5:/var/lib/tor:Z
+      exec:
+        - ip addr add 10.10.20.35/24 dev eth1
+        - ip link set eth1 up
+
+    # ===== Exit relays
+    x1:
+      kind: linux
+      image: localhost/torlab
+      mgmt-ipv4: 10.255.255.61
+      env:
+        <<: *tor_common
+        ROLE: exit
+        RELAY_IP: "10.10.20.61"
+      binds:
+        - ./tor-data/x1:/var/lib/tor:Z
+      exec:
+        - ip addr add 10.10.20.61/24 dev eth1
+        - ip addr add 10.10.30.61/24 dev eth2
+        - ip link set eth1 up
+        - ip link set eth2 up
+
+    x2:
+      kind: linux
+      image: localhost/torlab
+      mgmt-ipv4: 10.255.255.62
+      env:
+        <<: *tor_common
+        ROLE: exit
+        RELAY_IP: "10.10.20.62"
+      binds:
+        - ./tor-data/x2:/var/lib/tor:Z
+      exec:
+        - ip addr add 10.10.20.62/24 dev eth1
+        - ip addr add 10.10.30.62/24 dev eth2
+        - ip link set eth1 up
+        - ip link set eth2 up
+
+    x3:
+      kind: linux
+      image: localhost/torlab
+      mgmt-ipv4: 10.255.255.63
+      env:
+        <<: *tor_common
+        ROLE: exit
+        RELAY_IP: "10.10.20.63"
+      binds:
+        - ./tor-data/x3:/var/lib/tor:Z
+      exec:
+        - ip addr add 10.10.20.63/24 dev eth1
+        - ip addr add 10.10.30.63/24 dev eth2
+        - ip link set eth1 up
+        - ip link set eth2 up
+
+  links:
+    # Core bridge
+    - endpoints: ["c1:eth1", "br_core:bc1"]
+    - endpoints: ["c2:eth1", "br_core:bc2"]
+    - endpoints: ["c3:eth1", "br_core:bc3"]
+    - endpoints: ["da1:eth1", "br_core:bt-da1"]
+    - endpoints: ["r1:eth1", "br_core:bt-r1"]
+    - endpoints: ["r2:eth1", "br_core:bt-r2"]
+    - endpoints: ["r3:eth1", "br_core:bt-r3"]
+    - endpoints: ["r4:eth1", "br_core:bt-r4"]
+    - endpoints: ["r5:eth1", "br_core:bt-r5"]
+    - endpoints: ["x1:eth1", "br_core:bt-x1"]
+    - endpoints: ["x2:eth1", "br_core:bt-x2"]
+    - endpoints: ["x3:eth1", "br_core:bt-x3"]
+
+    # Server bridge
+    - endpoints: ["s1:eth1", "br_servers:bs1"]
+    - endpoints: ["s2:eth1", "br_servers:bs2"]
+    - endpoints: ["s3:eth1", "br_servers:bs3"]
+    - endpoints: ["x1:eth2", "br_servers:bsx1"]
+    - endpoints: ["x2:eth2", "br_servers:bsx2"]
+    - endpoints: ["x3:eth2", "br_servers:bsx3"]

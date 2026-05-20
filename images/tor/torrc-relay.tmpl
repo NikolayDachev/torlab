@@ -1,0 +1,24 @@
+# Copyright (c) 2026 Nikolay Dachev
+# SPDX-License-Identifier: Apache-2.0
+
+Nickname ${HOSTNAME}
+
+RunAsDaemon 0
+DataDirectory /var/lib/tor
+
+TestingTorNetwork 1
+AssumeReachable 1
+AddressDisableIPv6 1
+Address ${RELAY_IP}
+
+ControlPort 0.0.0.0:9051
+CookieAuthentication 0
+
+ORPort 9001
+DirPort 9030
+
+ExitPolicy reject *:*
+
+${TOR_DIRAUTH_LINE}
+
+Log notice stdout

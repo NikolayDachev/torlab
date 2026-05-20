@@ -1,0 +1,20 @@
+# Copyright (c) 2026 Nikolay Dachev
+# SPDX-License-Identifier: Apache-2.0
+
+Nickname ${HOSTNAME}
+
+RunAsDaemon 0
+DataDirectory /var/lib/tor
+
+ClientOnly 1
+SocksPort 0.0.0.0:9050
+
+ControlPort 0.0.0.0:9051
+CookieAuthentication 0
+
+TestingTorNetwork 1
+AssumeReachable 1
+
+${TOR_DIRAUTH_LINE}
+
+Log notice stdout

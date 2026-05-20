@@ -1,0 +1,36 @@
+# Copyright (c) 2026 Nikolay Dachev
+# SPDX-License-Identifier: Apache-2.0
+
+Nickname ${HOSTNAME}
+
+RunAsDaemon 0
+DataDirectory /var/lib/tor
+
+TestingTorNetwork 1
+AssumeReachable 1
+AddressDisableIPv6 1
+
+Address ${DA_IP}
+
+AuthoritativeDirectory 1
+V3AuthoritativeDirectory 1
+
+DirPort ${DA_DIRPORT}
+ORPort ${DA_ORPORT}
+
+SocksPort 0
+
+ControlPort 0.0.0.0:9051
+CookieAuthentication 0
+
+TestingDirAuthVoteGuard *
+TestingDirAuthVoteHSDir *
+
+Nickname ${DA_NAME}
+ContactInfo ${DA_NAME} <${DA_NAME}@localhost>
+
+# satisfy TestingTorNetwork requirement without adding a 2nd authority entry
+AlternateDirAuthority ${DA_IP}:${DA_DIRPORT} ${DA_V3IDENT}
+AlternateBridgeAuthority ${DA_IP}:${DA_DIRPORT}  ${DA_V3IDENT}
+
+Log notice stdout

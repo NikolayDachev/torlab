@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+title: "Containerized Tor Laboratory for Educational Network Security Analysis"
+authors:
+  - family-names: "Dachev"
+    given-names: "Nikolay"
+year: 2026
+license: Apache-2.0
+repository-code: "https://github.com/NikolayDachev/torlab"

@@ -27,8 +27,8 @@ topology:
           DA_IP: "10.10.20.40"
           DA_ORPORT: "9001"
           DA_DIRPORT: "9030"
-          DA_FP: "0E063AF2BA743C6E6D70EDBBE6CD33EAC395632B"
-          DA_V3IDENT: "D05E37F17FDE372454F28C8D3A53A975A3A543F1"
+          DA_FP: "CHANGEME"
+          DA_V3IDENT: "CHANGEME"
         ROLE: client
         CLIENT_ID: c1
       ports:
